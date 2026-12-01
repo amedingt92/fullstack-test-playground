@@ -3,101 +3,61 @@
 
 <head>
     <meta charset="UTF-8">
-    <title>Users</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>User Management</title>
     <link rel="stylesheet" href="style.css">
 </head>
 
 <body>
-    <h1>Users</h1>
-    <nav>
+    <header>
+        <h1>User Management</h1>
+    </header>
+    <nav aria-label="Main navigation">
         <ul>
-            <li><a href="dashboard.html">Dashboard</a></li>
-            <li><a href="login.html">Logout</a></li>
+            <li><a href="/dashboard.html">Dashboard</a></li>
+            <li><a href="/login.html">Login</a></li>
         </ul>
     </nav>
 
-    <form id="addUserForm">
-        <input type="text" id="name" placeholder="Name" required>
-        <input type="email" id="email" placeholder="Email" required>
-        <button type="submit" id="addUserBtn">Add User</button>
-    </form>
+    <main>
+        <section id="user-management" aria-labelledby="users-heading">
+            <h2 id="users-heading">Users</h2>
+            <p id="userFeedback" class="feedback" role="status" aria-live="polite"></p>
+            <p id="loadingIndicator" class="loading-indicator" role="status" hidden>Loading users...</p>
 
-    <ul id="userList">
-        <!-- Example list item with edit/delete -->
-        <!-- <li data-id="1">John Doe (john@example.com) <button class="editBtn">Edit</button> <button class="deleteBtn">Delete</button></li> -->
-    </ul>
+            <div class="user-toolbar">
+                <label for="userSearch">Search by name or email</label>
+                <input type="search" id="userSearch" placeholder="Search users" autocomplete="off">
+                <label for="statusFilter">Account status</label>
+                <select id="statusFilter">
+                    <option value="">All statuses</option>
+                    <option value="active">Active</option>
+                    <option value="inactive">Inactive</option>
+                </select>
+            </div>
 
-    <script>
-        const userList = document.getElementById('userList');
-        const form = document.getElementById('addUserForm');
+            <div class="results-summary">
+                <span id="resultsCount">0 users</span>
+            </div>
+            <ul id="userList" class="user-list" aria-live="polite" aria-busy="true"></ul>
+            <div class="pagination-controls" aria-label="User list pages">
+                <button type="button" id="previousPage" disabled>Previous</button>
+                <span id="paginationInfo" aria-live="polite">Page 1 of 0</span>
+                <button type="button" id="nextPage" disabled>Next</button>
+            </div>
 
-        async function fetchUsers() {
-            const res = await fetch('/api/users');
-            const users = await res.json();
-            userList.innerHTML = '';
-            users.forEach(user => {
-                const li = document.createElement('li');
-                li.dataset.id = user.id;
-                li.textContent = `${user.name} (${user.email}) `;
+            <h3>Add New User</h3>
+            <form id="addUserForm" class="add-user-form">
+                <label for="name">Name</label>
+                <input type="text" id="name" placeholder="Name" maxlength="100" required>
+                <label for="email">Email</label>
+                <input type="email" id="email" placeholder="Email" maxlength="100" required>
+                <button type="submit" id="addUserBtn">Add User</button>
+            </form>
+        </section>
+    </main>
 
-                const editBtn = document.createElement('button');
-                editBtn.textContent = 'Edit';
-                editBtn.onclick = () => editUser(user.id);
-
-                const deleteBtn = document.createElement('button');
-                deleteBtn.textContent = 'Delete';
-                deleteBtn.onclick = () => deleteUser(user.id);
-
-                li.appendChild(editBtn);
-                li.appendChild(deleteBtn);
-
-                userList.appendChild(li);
-            });
-        }
-
-        async function addUser(e) {
-            e.preventDefault();
-            const name = document.getElementById('name').value;
-            const email = document.getElementById('email').value;
-
-            const res = await fetch('/api/users', {
-                method: 'POST',
-                headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({ name, email })
-            });
-
-            if (res.ok) {
-                fetchUsers();
-                form.reset();
-            } else {
-                alert('Failed to add user');
-            }
-        }
-
-        async function editUser(id) {
-            const newName = prompt('Enter new name:');
-            const newEmail = prompt('Enter new email:');
-            if (!newName || !newEmail) return alert('Invalid input');
-
-            const res = await fetch(`/api/users/${id}`, {
-                method: 'PUT',
-                headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({ name: newName, email: newEmail })
-            });
-
-            if (res.ok) fetchUsers();
-            else alert('Failed to edit user');
-        }
-
-        async function deleteUser(id) {
-            const res = await fetch(`/api/users/${id}`, { method: 'DELETE' });
-            if (res.ok) fetchUsers();
-            else alert('Failed to delete user');
-        }
-
-        form.addEventListener('submit', addUser);
-        fetchUsers();
-    </script>
+    <script src="/js/users.js"></script>
 </body>
 
 </html>

@@ -3,6 +3,7 @@
 
 <head>
     <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Dashboard - User Management</title>
     <link rel="stylesheet" href="style.css">
 </head>
@@ -13,24 +14,48 @@
         <button onclick="logout()" class="logout-btn">Logout</button>
     </header>
 
-    <nav>
+    <nav aria-label="Main navigation">
         <ul>
             <li><a href="/dashboard.html" class="active">Dashboard</a></li>
             <li><a href="/login.html">Login</a></li>
+            <li><a href="/">Users</a></li>
         </ul>
     </nav>
 
     <main>
-        <section id="user-management">
-            <h2>Users</h2>
-            <ul id="userList" class="user-list">
-                <!-- Dynamically populated user list -->
-            </ul>
+        <section id="user-management" aria-labelledby="users-heading">
+            <h2 id="users-heading">Users</h2>
+            <p id="userFeedback" class="feedback" role="status" aria-live="polite"></p>
+            <p id="loadingIndicator" class="loading-indicator" role="status" hidden>Loading users...</p>
+
+            <div class="user-toolbar">
+                <label for="userSearch">Search by name or email</label>
+                <input type="search" id="userSearch" placeholder="Search users" autocomplete="off">
+                <label for="statusFilter">Account status</label>
+                <select id="statusFilter">
+                    <option value="">All statuses</option>
+                    <option value="active">Active</option>
+                    <option value="inactive">Inactive</option>
+                </select>
+            </div>
+
+            <div class="results-summary">
+                <span id="resultsCount">0 users</span>
+            </div>
+            <ul id="userList" class="user-list" aria-live="polite" aria-busy="true"></ul>
+
+            <div class="pagination-controls" aria-label="User list pages">
+                <button type="button" id="previousPage" disabled>Previous</button>
+                <span id="paginationInfo" aria-live="polite">Page 1 of 0</span>
+                <button type="button" id="nextPage" disabled>Next</button>
+            </div>
 
             <h3>Add New User</h3>
-            <form id="addUserForm">
-                <input type="text" id="name" placeholder="Enter full name" required>
-                <input type="email" id="email" placeholder="Enter email address" required>
+            <form id="addUserForm" class="add-user-form">
+                <label for="name">Name</label>
+                <input type="text" id="name" placeholder="Enter full name" maxlength="100" required>
+                <label for="email">Email</label>
+                <input type="email" id="email" placeholder="Enter email address" maxlength="100" required>
                 <button type="submit" id="addUserBtn">Add User</button>
             </form>
         </section>

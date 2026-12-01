@@ -74,10 +74,19 @@ web_modules/
 
 # dotenv environment variable files
 .env
+.env.*
+!.env.example
 .env.development.local
 .env.test.local
 .env.production.local
 .env.local
+
+# Local SQLite databases and journal files
+*.sqlite
+*.sqlite3
+*.sqlite3-shm
+*.sqlite3-wal
+*.db
 
 # parcel-bundler cache (https://parceljs.org/)
 .cache

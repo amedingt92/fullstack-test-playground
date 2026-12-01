@@ -2,10 +2,11 @@ const API_BASE = '/api/users';
 
 async function fetchUsers() {
     const response = await fetch(API_BASE);
-    const users = await response.json();
+    if (!response.ok) throw new Error('Failed to load users');
+    const result = await response.json();
     const list = document.getElementById('user-list');
-    list.innerHTML = '';
-    users.forEach(user => {
+    list.replaceChildren();
+    result.users.forEach(user => {
         const li = document.createElement('li');
         li.textContent = `${user.name} (${user.email})`;
         list.appendChild(li);

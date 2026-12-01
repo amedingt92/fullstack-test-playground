@@ -8,6 +8,8 @@
     "test": "tests"
   },
   "scripts": {
+    "start": "node server.js",
+    "db:migrate": "knex migrate:latest",
     "test": "jest",
     "test:unit": "jest tests/unit",
     "test:integration": "jest tests/integration",

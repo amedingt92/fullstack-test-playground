@@ -9,6 +9,12 @@ const options = {
             version: "1.0.0",
             description: "Express.js + SQLite practice project with full testing stack.",
         },
+        servers: [
+            {
+                url: "/api",
+                description: "Express API base path",
+            },
+        ],
     },
     apis: ["./src/routes/*.js"], // Paths to files with Swagger annotations
 };
